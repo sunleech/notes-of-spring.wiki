@@ -1,26 +1,31 @@
 1.Because autowiring by type may lead to multiple candidates, it is often necessary to have more control over the selection process. One way to accomplish this is with Spring's @Qualifier annotation. You can associate qualifier values with specific arguments, narrowing the set of type matches so that a specific bean is chosen for each argument. Here are some the problems.
 
 class Instrument:
+
 public interface Instrument {
     public void play();
 }
 class Guitar:
+
 public class Guitar implements Instrument {
     public void play() {
         System.out.println("guitar guitar");
     }
 }
 class Saxophone:
+
 public class Saxophone implements Instrument {
     public void play() {
         System.out.println("saxophone saxophone");
     }
 }
 class Performer:
+
 public interface Performer {
     public void perform();
 }
 class Instrumentalsit:
+
 public class Instrumentalist implements Performer{
     private Instrument instrument;
     //setter/getter method
@@ -29,6 +34,7 @@ public class Instrumentalist implements Performer{
     }
 }
 class Application:
+
 public class Application {
     public static void main(String[] args) {
         ApplicationContext context = new ClassPathXmlApplicationContext("Beans.xml");
