@@ -61,10 +61,11 @@ Beans.xml
             http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd
             http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"
             default-autowire='byType'>
+        
         <context:annotation-config />
-	<bean id='guitar' class='Guitar' />
-	<bean id='saxophone' class='Saxophone' />
-	<bean id='Jenny' class='Instrumentalist' />
+        <bean id='guitar' class='Guitar' />
+        <bean id='saxophone' class='Saxophone' />
+        <bean id='Jenny' class='Instrumentalist' />
     </beans>
 
 run Application class:
@@ -84,9 +85,10 @@ modify Beans.xml
             http://www.springframework.org/schema/beans/spring-beans.xsd
             http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd
             http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-	<bean id='guitar' class='Guitar' />
-	<bean id='saxophone' class='Saxophone' />
-	<bean id='Jenny' class='Instrumentalist' />
+        
+        <bean id='guitar' class='Guitar' />
+        <bean id='saxophone' class='Saxophone' />
+        <bean id='Jenny' class='Instrumentalist' />
     </beans>
 
 run Application class:
