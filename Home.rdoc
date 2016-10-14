@@ -5,6 +5,7 @@ class Instrument:
 public interface Instrument {
     public void play();
 }
+
 class Guitar:
 
 public class Guitar implements Instrument {
@@ -12,6 +13,7 @@ public class Guitar implements Instrument {
         System.out.println("guitar guitar");
     }
 }
+
 class Saxophone:
 
 public class Saxophone implements Instrument {
@@ -19,11 +21,13 @@ public class Saxophone implements Instrument {
         System.out.println("saxophone saxophone");
     }
 }
+
 class Performer:
 
 public interface Performer {
     public void perform();
 }
+
 class Instrumentalsit:
 
 public class Instrumentalist implements Performer{
@@ -33,6 +37,7 @@ public class Instrumentalist implements Performer{
         instrument.play();
     }
 }
+
 class Application:
 
 public class Application {
@@ -42,7 +47,9 @@ public class Application {
         Jenny.perform();
     }
 }
+
 Beans.xml
+
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -59,10 +66,14 @@ Beans.xml
 	<bean id='saxophone' class='Saxophone' />
 	<bean id='Jenny' class='Instrumentalist' />
 </beans>
+
 run Application class:
+
 WARNING: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'Jenny' defined in class path resource [Beans.xml]: Unsatisfied dependency expressed through bean property 'instrument'; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type [spring.world.Instrument] is defined: expected single matching bean but found 2: guitar,saxophone
 Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'Jenny' defined in class path resource [Beans.xml]: Unsatisfied dependency expressed through bean property 'instrument'; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type [spring.world.Instrument] is defined: expected single matching bean but found 2: guitar,saxophone
+
 modify Beans.xml
+
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -79,5 +90,7 @@ modify Beans.xml
 	<bean id='saxophone' class='Saxophone' />
 	<bean id='Jenny' class='Instrumentalist' />
 </beans>
+
 run Application class:
+
 guitar guitar
