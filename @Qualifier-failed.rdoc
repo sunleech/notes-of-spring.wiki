@@ -31,6 +31,8 @@ class Performer:
 class Instrumentalsit:
 
     public class Instrumentalist implements Performer{
+        @Autowired
+        @Qualifier("guitar")
         private Instrument instrument;
         //setter/getter method
         public void perform() {
